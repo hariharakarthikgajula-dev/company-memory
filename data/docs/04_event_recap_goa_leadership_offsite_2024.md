@@ -1,0 +1,12 @@
+---
+id: DOC-4
+title: Event Recap — Leadership Offsite, Goa (July 2024)
+doc_type: event_recap
+effective_date: 2024-07-31
+year: 2024
+city: Goa
+industry: it_services
+event_type: offsite
+vendors: Coastal Events Co.
+---
+Client: an IT services company. 280 people, 3 days at a beach resort in South Goa. Monsoon caused two problems: the outdoor beach dinner had to move indoors at 2 hours' notice, and 40 guests' flights were delayed on day 1. Lessons: in June–September, always book an indoor backup venue for every outdoor session, keep the first evening light in case of late arrivals, and confirm the resort's generator capacity in writing — we lost power for 25 minutes during the keynote. Coastal Events Co. handled ground logistics and were excellent at sorting permits quickly.

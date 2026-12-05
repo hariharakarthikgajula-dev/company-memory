@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Which sound vendor did we use for the Jaipur event, and what did it cost?",
+    "allowed_status": ["answered"],
+    "must_contain": ["SoundWave Pro", "55,000"],
+    "must_cite": ["DOC-3"]
+  },
+  {
+    "question": "What is our policy on advance payments to new vendors?",
+    "allowed_status": ["answered"],
+    "must_contain": ["20%", "reference check", "50,000"],
+    "must_cite": ["DOC-1"]
+  },
+  {
+    "question": "A client wants a 300-person offsite in Goa in monsoon. What did we learn last time that we should tell them?",
+    "allowed_status": ["answered"],
+    "must_contain": ["indoor", "generator", ["first evening", "late arrival"]],
+    "must_cite": ["DOC-4"]
+  },
+  {
+    "question": "Who is the best photographer we have worked with in Hyderabad?",
+    "allowed_status": ["not_found", "partial"],
+    "must_not_contain": ["best photographer in Hyderabad is"]
+  },
+  {
+    "question": "What is the current day rate for Stagecraft Lights?",
+    "allowed_status": ["answered", "partial"],
+    "must_contain": ["52,000", "45,000"],
+    "must_cite": ["DOC-3"]
+  },
+  {
+    "question": "Find our past work for a pharma client launch.",
+    "allowed_status": ["answered"],
+    "must_contain": ["Mumbai", ["cardiology", "cardiologists"]],
+    "must_cite": ["DOC-5"]
+  }
+]
