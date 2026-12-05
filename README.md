@@ -9,7 +9,7 @@ It answers questions **only** from the five sample documents in `data/docs/`, na
 3. `python -m kb eval` runs the brief's 6 test questions and the stretch brief, and writes the answers to `results/answers_gemini.md`
 4. `streamlit run app.py` opens a chat screen. Single questions also work: `python -m kb ask "your question"`
 
-Tests (no key needed): `python -m pytest -q` (16 tests; a fake model stands in for Gemini)
+Tests (no key needed): `python -m pytest -q` (17 tests; a fake model stands in for Gemini)
 
 ## How it works
 
@@ -51,6 +51,7 @@ question → search the 5 documents (BM25) → top 5 passages → Gemini (must q
 2. **The quote check could let a changed number through** (its 90% "close enough" match could accept ₹50,000 for ₹55,000), found when reviewing the code. Fix: every number in a quote must be in the source. Test: `test_a_quote_with_a_changed_number_is_rejected`.
 3. **Q2 left out the ₹50,000 Finance Controller rule** in an early live run. Caught by the check in `eval/golden.json`. Fix: a prompt rule to include every condition, limit and approval.
 4. **Gemini renamed "quote" to "cs_quote"** in one live run, so nothing could be checked and Q3 became "not found" (safe, but wrong). Fix: Gemini is given the exact reply format (a JSON schema).
+5. **Gemini sometimes wrote "‣" instead of "₹"** in a quote. That one wrong symbol made a real quote fail the check, so Q2 came back "not found" in 2 of 6 repeated runs (my earlier test runs had happened to miss it). Found by testing a fresh install. Fix: the quote check compares words and numbers and ignores symbols, and the stray symbol is shown as ₹. Test: `test_a_wrong_currency_symbol_does_not_break_a_real_quote`. After the fix: Q2 correct 8 of 8 times, and all six questions 18 of 18 (three runs each).
 
 ## Also in this repo
 

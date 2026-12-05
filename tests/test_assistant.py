@@ -81,6 +81,15 @@ def test_a_real_quote_with_a_wrong_number_in_the_answer_is_withheld():
     assert ans.status == "not_found" and "50,000" not in ans.render()
 
 
+def test_a_wrong_currency_symbol_does_not_break_a_real_quote():
+    # Seen live: Gemini wrote "‣50,000" instead of "₹50,000". Words and numbers match, so keep it, and show ₹.
+    q = "No advance above ‣50,000 may be released without written approval from the Finance Controller."
+    model = FakeModel(reply("answered", "Above ‣50,000 needs the Finance Controller's written approval.",
+                            [{"chunk_id": "DOC-1#1", "quote": q}]))
+    ans = Assistant(model).ask(GOLDEN[1]["question"])
+    assert ans.status == "answered" and "₹50,000" in ans.text and "‣" not in ans.render()
+
+
 def test_a_quote_that_drops_not_is_rejected():
     text = [c for c in build_chunks() if c.doc_id == "DOC-1"][0].text
     assert not quote_in_text("Cash payments to vendors are allowed under any circumstances", text)

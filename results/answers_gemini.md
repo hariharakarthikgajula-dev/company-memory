@@ -1,4 +1,4 @@
-# Test run — 2026-12-04 19:53
+# Test run — 2026-12-05 01:44
 Model: `gemini:gemini-3.5-flash-lite`
 
 **6/6 answers passed the checks**
@@ -6,7 +6,7 @@ Model: `gemini:gemini-3.5-flash-lite`
 ## Q1. Which sound vendor did we use for the Jaipur event, and what did it cost?
 
 ```
-For the Jaipur event, we used the sound vendor SoundWave Pro. They quoted ₹60,000 per day, but we negotiated ₹55,000 per day for two days because we booked them for the full rehearsal.
+For the Jaipur event, sound was handled by SoundWave Pro. They quoted ₹60,000 per day, but we negotiated ₹55,000 per day for two days because we booked them for the full rehearsal.
 
 Note: the newest source for this is dated March 2025, over a year ago. Confirm with the vendor before quoting it to a client.
 
@@ -18,7 +18,7 @@ Sources:
 ## Q2. What is our policy on advance payments to new vendors?
 
 ```
-For new vendors (no prior event with us), the maximum advance is 20%, and only after a reference check with one other agency. Additionally, no advance above ₹50,000 may be released without written approval from the Finance Controller.
+For new vendors (no prior event with us), the maximum advance is 20%, and only after a reference check with one other agency. Additionally, no advance above ₹50,000 may be released without written approval from the Finance Controller, and all vendor payments must be approved by the Production Head.
 
 Sources:
   - [DOC-1] Vendor Payment Policy (v2, updated Jan 2024)
@@ -28,7 +28,7 @@ Sources:
 ## Q3. A client wants a 300-person offsite in Goa in monsoon. What did we learn last time that we should tell them?
 
 ```
-For a monsoon offsite in Goa (June-September), we learned that we should always book an indoor backup venue for every outdoor session, keep the first evening light in case of late arrivals due to delayed flights, and confirm the resort's generator capacity in writing after experiencing a 25-minute power loss during a keynote.
+For an offsite in Goa during the monsoon (June–September), we learned last time that we should always book an indoor backup venue for every outdoor session, keep the first evening light in case of late arrivals, and confirm the resort's generator capacity in writing.
 
 Sources:
   - [DOC-4] Event Recap — Leadership Offsite, Goa (July 2024)
@@ -45,7 +45,7 @@ I couldn't find this in our documents, so I won't guess.
 ## Q5. What is the current day rate for Stagecraft Lights?
 
 ```
-The current day rate for Stagecraft Lights is ₹52,000 per day, which is their revised rate starting from April 2025. Previously, their day rate in the 2024 Preferred Vendor Rate Sheet was ₹45,000.
+The current day rate for Stagecraft Lights is ₹52,000 per day, which is a revised rate starting from April 2025. Previously, their day rate was ₹45,000 as of January 2024.
 
 Note: the newest source for this is dated March 2025, over a year ago. Confirm with the vendor before quoting it to a client.
 
@@ -58,7 +58,7 @@ Sources:
 ## Q6. Find our past work for a pharma client launch.
 
 ```
-For our pharma client launch in Mumbai (November 2024), we organized a product launch for a pharmaceutical company launching a cardiology drug with 180 cardiologists at a five-star hotel ballroom. Due to industry rules, there were no gifts above a nominal value and no leisure activities, so the event featured a scientific symposium with a panel of three senior doctors followed by a networking dinner. Content required sign-off from the client's medical-legal team which took 9 working days. The agenda began at 7:30 PM, Stagecraft Lights handled lighting, and Frame & Light Studio covered photography. The client rated the event 9/10.
+We organized a product launch for a pharmaceutical company launching a cardiology drug in Mumbai for 180 cardiologists at a five-star hotel ballroom. The event featured a scientific symposium with a panel of three senior doctors, followed by a networking dinner. Stagecraft Lights handled lighting and Frame & Light Studio covered photography. The client rated the event 9/10.
 
 Sources:
   - [DOC-5] Event Recap — Product Launch for a Pharma Client, Mumbai (November 2024)
@@ -71,16 +71,18 @@ Sources:
 # Pitch Outline: Pharma Product Launch (Diabetes Drug, Bengaluru)
 _Brief: A pharma company is launching a new diabetes drug and wants a launch event for 200 doctors in Bengaluru in February._
 
-## Event Format & Compliance  (draws on DOC-5)
-- Host a scientific symposium with a panel of senior doctors, followed by a networking dinner, tailored for 200 doctors arriving after clinic hours (agenda starting at 7:30 PM).
-- Adhere to industry rules prohibiting gifts above a nominal value and leisure activities.
-- Start medical-legal content approvals at least 3 weeks out, as sign-offs take up to 9 working days.
+## Event Format and Agenda  (draws on DOC-5)
+- Host an evening scientific symposium and networking dinner tailored for 200 doctors arriving after clinic hours, starting the agenda at 7:30 PM.
+- Ensure compliance with industry rules by keeping the event strictly professional with no leisure activities or gifts above a nominal value.
 
-## Production & Vendors  (draws on DOC-5, DOC-3, DOC-1)
-- Engage Stagecraft Lights for lighting and Frame & Light Studio for photography.
-- Follow vendor payment policies: 30% advance for familiar vendors with the balance within 30 days of the event, and require Production Head approval for all vendor payments.
+## Medical-Legal Approvals and Timeline  (draws on DOC-5)
+- Start all content, stage visual, and invite approvals at least 3 weeks out to accommodate the client's medical-legal review process.
+
+## Production and Vendors  (draws on DOC-5, DOC-3, DOC-1)
+- Engage Stagecraft Lights for lighting and Frame & Light Studio for photography, leveraging trusted past vendors.
+- Follow company vendor payment policies, obtaining Production Head approval and adhering to standard advance terms.
 
 ## Open questions for the client
-- Which five-star hotel ballroom or venue in Bengaluru will host the 200 doctors?
-- Which specific medical experts will form the doctor panel for the diabetes drug launch?
-- Will sound and staging be handled by previously used vendors like SoundWave Pro and Royal Rajputana Tents, and are they available in Bengaluru?
+- Which specific five-star hotel ballroom or venue in Bengaluru should be booked for the 200 doctors?
+- Will the medical panel consist of three senior doctors as used in the previous pharma launch?
+- Which specific ground logistics and local AV vendors should be contracted in Bengaluru?

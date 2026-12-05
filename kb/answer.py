@@ -80,8 +80,16 @@ def parse_json(raw: str) -> dict | None:
 
 
 def _norm(s: str) -> str:
+    """Compare words and numbers only. Symbols are ignored, because Gemini sometimes writes a wrong
+    symbol (we saw "‣50,000" for "₹50,000"), which made a real quote fail the check."""
     s = s.lower().replace("’", "'").replace("–", "-").replace("—", "-")
-    return re.sub(r"\s+", " ", re.sub(r"[|*`\"]", " ", s)).strip()
+    s = re.sub(r"[^a-z0-9%.,;:'()/\- ]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def fix_rupee(s: str) -> str:
+    """Show the stray symbol Gemini sometimes writes before an amount as ₹."""
+    return re.sub(r"[‣•▸►](?=\s?\d)", "₹", s)
 
 
 def numbers(s: str) -> set[str]:
@@ -138,11 +146,11 @@ class Assistant:
             chunk = retrieved.get(str(item.get("chunk_id", "")).strip()) if isinstance(item, dict) else None
             if chunk and quote_in_text(str(item.get("quote", "")), chunk.text):   # check 1: the quote is real
                 sources.append((chunk.doc_id, chunk.title))
-                quotes.append(item["quote"])
+                quotes.append(fix_rupee(item["quote"]))
                 cited.append(chunk)
 
         status = str(data.get("status", "")).lower().strip()
-        text = str(data.get("answer", "")).strip()
+        text = fix_rupee(str(data.get("answer", "")).strip())
         if status not in ("answered", "partial") or not sources:
             return Answer(question, "not_found", NOT_FOUND)        # our wording, never the model's
 
