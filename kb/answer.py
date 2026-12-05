@@ -10,12 +10,14 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
+from datetime import date
 from difflib import SequenceMatcher
 
 from .ingest import Chunk, build_chunks
 from .retrieve import BM25Index
 
 NOT_FOUND = "I couldn't find this in our documents, so I won't guess."
+MAX_QUESTION_CHARS = 1000      # a very long question costs money and is usually a paste mistake
 
 SYSTEM_PROMPT = """You are the internal knowledge assistant of an experiential events company.
 Answer ONLY from the SOURCES given. Never use outside knowledge, never estimate, never invent vendors, rates or names.
@@ -82,18 +84,34 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[|*`\"]", " ", s)).strip()
 
 
+def numbers(s: str) -> set[str]:
+    """All numbers in a text, with commas removed: "₹55,000 for 2 days" -> {"55000", "2"}."""
+    return {n.replace(",", "") for n in re.findall(r"\d[\d,]*", s)}
+
+
 def quote_in_text(quote: str, text: str) -> bool:
     """Is this quote really in the source? Allows tiny copy differences, never a changed number."""
     q, t = _norm(quote), _norm(text)
     if len(q) < 4:
         return False
-    numbers = lambda s: {n.replace(",", "") for n in re.findall(r"\d[\d,]*", s)}
     if not numbers(q) <= numbers(t):           # every number in the quote must be in the source
         return False
     if q in t:
         return True
     match = SequenceMatcher(None, t, q, autojunk=False).find_longest_match(0, len(t), 0, len(q))
     return match.size / len(q) >= 0.9          # e.g. a dropped comma or a curly quote
+
+
+def age_note(cited: list[Chunk], today: date) -> str:
+    """Rates and prices go stale. If the newest source behind an answer is over a year old, say so."""
+    dated = [c for c in cited if c.doc_type != "policy"]   # a policy stays valid until it is replaced
+    if not dated:
+        return ""
+    newest = max(date.fromisoformat(c.effective_date) for c in dated)
+    if (today - newest).days <= 365:
+        return ""
+    return (f"Note: the newest source for this is dated {newest:%B %Y}, over a year ago. "
+            "Confirm with the vendor before quoting it to a client.")
 
 
 class Assistant:
@@ -103,7 +121,8 @@ class Assistant:
         self.index = BM25Index(self.chunks)
         self.top_k = top_k
 
-    def ask(self, question: str, filters: dict[str, str] | None = None) -> Answer:
+    def ask(self, question: str, filters: dict[str, str] | None = None, today: date | None = None) -> Answer:
+        question = question.strip()[:MAX_QUESTION_CHARS]
         hits = self.index.search(question, k=self.top_k, filters=filters)
         if not hits:                           # no document shares a word with the question
             return Answer(question, "not_found", NOT_FOUND)
@@ -114,17 +133,31 @@ class Assistant:
             return Answer(question, "not_found", "The model's reply could not be read. Please try again.")
 
         retrieved = {c.chunk_id: c for c, _ in hits}
-        sources, quotes = [], []
+        sources, quotes, cited = [], [], []
         for item in data.get("citations") or []:
             chunk = retrieved.get(str(item.get("chunk_id", "")).strip()) if isinstance(item, dict) else None
-            if chunk and quote_in_text(str(item.get("quote", "")), chunk.text):   # the check, in code
+            if chunk and quote_in_text(str(item.get("quote", "")), chunk.text):   # check 1: the quote is real
                 sources.append((chunk.doc_id, chunk.title))
                 quotes.append(item["quote"])
+                cited.append(chunk)
 
         status = str(data.get("status", "")).lower().strip()
+        text = str(data.get("answer", "")).strip()
         if status not in ("answered", "partial") or not sources:
             return Answer(question, "not_found", NOT_FOUND)        # our wording, never the model's
-        return Answer(question, status, str(data.get("answer", "")).strip(), sources, quotes)
+
+        # Check 2: every number in the answer (rates, guest counts, dates) must appear in a cited
+        # source or in the question. Stops a real quote being paired with a wrong number.
+        allowed = numbers(question)
+        for c in cited:
+            allowed |= numbers(f"{c.title} {c.effective_date} {c.text}")
+        if not numbers(text) <= allowed:
+            return Answer(question, "not_found", NOT_FOUND)
+
+        note = age_note(cited, today or date.today())
+        if note and "₹" in text:                                   # only for answers with an amount
+            text = f"{text}\n\n{note}"
+        return Answer(question, status, text, sources, quotes)
 
 
 def make_assistant() -> Assistant:

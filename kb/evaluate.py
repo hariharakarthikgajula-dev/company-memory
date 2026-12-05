@@ -4,6 +4,7 @@ Writes results/answers_<model>.md. Usage: python -m kb eval
 from __future__ import annotations
 
 import json
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -31,15 +32,31 @@ def score(case: dict, ans) -> list[str]:
     return problems
 
 
+def with_patience(task, on_failure, wait: int = 20):
+    """Gemini's free tier sometimes says "503 overloaded" for a while. Wait once and try again,
+    and if it still fails, record the error instead of losing the whole run."""
+    try:
+        return task()
+    except Exception as e:
+        print(f"  model error ({e}); waiting {wait}s and trying once more")
+        time.sleep(wait)
+    try:
+        return task()
+    except Exception as e:
+        return on_failure(e)
+
+
+def ask_with_patience(assistant: Assistant, question: str):
+    from .answer import Answer
+    return with_patience(lambda: assistant.ask(question),
+                         lambda e: Answer(question, "error", f"Error from the model: {e}"))
+
+
 def run(assistant: Assistant) -> int:
     cases = json.loads((ROOT / "eval" / "golden.json").read_text(encoding="utf-8"))
     lines, passed = [], 0
     for i, case in enumerate(cases, 1):
-        try:
-            ans = assistant.ask(case["question"])
-        except Exception as e:                     # one failed call shouldn't lose the whole run
-            from .answer import Answer
-            ans = Answer(case["question"], "error", f"Error from the model: {e}")
+        ans = ask_with_patience(assistant, case["question"])
         problems = score(case, ans)
         passed += not problems
         print(f"Q{i}: {'PASS' if not problems else 'FAIL ' + '; '.join(problems)}")
@@ -50,7 +67,8 @@ def run(assistant: Assistant) -> int:
     from .pitch import draft_pitch
     brief = ("A pharma company is launching a new diabetes drug and wants a launch event "
              "for 200 doctors in Bengaluru in February.")
-    lines += ["---", "## Stretch: pitch outline", "", draft_pitch(assistant, brief)]
+    lines += ["---", "## Stretch: pitch outline", "", with_patience(lambda: draft_pitch(assistant, brief),
+                                                                   lambda e: f"Error from the model: {e}")]
     out = ROOT / "results" / f"answers_{assistant.llm.name.split(':')[0]}.md"
     out.write_text("\n".join(header + lines), encoding="utf-8")
     print(f"\n{passed}/{len(cases)} passed. Answers written to {out}")

@@ -40,7 +40,8 @@ if question:
             try:
                 ans = assistant.ask(question, filters={k: v for k, v in filters.items() if v})
             except Exception as e:
-                st.error(f"Couldn't get an answer: {e}")
+                print(f"Error while answering: {e!r}")      # full detail in the terminal only
+                st.error("Couldn't get an answer from the model right now. Please try again in a minute.")
                 st.stop()
         st.markdown({"answered": "**✅ Answered from documents**", "partial": "**🟡 Partly answered**",
                      "not_found": "**⛔ Not in our documents**"}[ans.status])

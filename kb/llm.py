@@ -17,8 +17,9 @@ DEFAULT_MODEL = "gemini-3.5-flash-lite"   # gemini-2.5-flash is deprecated (Dec 
 
 class GeminiLLM:
     def __init__(self, api_key: str, model: str = DEFAULT_MODEL):
-        # retry a few times on temporary errors (we hit a "503 overloaded" from Gemini in testing)
-        self.client = OpenAI(api_key=api_key, base_url=GEMINI_BASE_URL, max_retries=4)
+        # retry a few times on temporary errors (we hit a "503 overloaded" from Gemini in testing),
+        # and give up after 60 seconds instead of hanging
+        self.client = OpenAI(api_key=api_key, base_url=GEMINI_BASE_URL, max_retries=4, timeout=60)
         self.model = model
         self.name = f"gemini:{model}"
 

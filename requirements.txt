@@ -1,4 +1,4 @@
-openai>=1.40
-python-dotenv>=1.0
-streamlit>=1.35
-pytest>=8.0
+openai==3.63.0
+python-dotenv==1.2.3
+streamlit==1.68.0
+pytest==9.1.1
