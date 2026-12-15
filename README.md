@@ -7,7 +7,7 @@ It answers questions **only** from the five sample documents in `data/docs/`, na
 1. `pip install -r requirements.txt` (Python 3.10+)
 2. `cp .env.example .env` and paste a free Gemini key from https://aistudio.google.com/apikey
 3. `python -m kb eval` runs the brief's 6 test questions and the stretch brief, and writes the answers to `results/answers_gemini.md`
-4. `streamlit run app.py` opens a chat screen. Single questions also work: `python -m kb ask "your question"`
+4. `streamlit run app.py`, then open http://localhost:8501 for the chat screen. Single questions also work: `python -m kb ask "your question"`
 
 Tests (no key needed): `python -m pytest -q` (17 tests; a fake model stands in for Gemini)
 
