@@ -142,3 +142,26 @@ def test_no_api_key_is_saved_in_the_code():
         if path.is_file() and path.name != ".env" and path.suffix in {".py", ".md", ".json", ".txt", ".example"}:
             assert not pattern.search(path.read_text(encoding="utf-8", errors="ignore")), path
     assert ".env" in (ROOT / ".gitignore").read_text().split()
+
+
+def test_uploaded_tables_small_stay_whole_big_split_by_row():
+    from kb.reader import markdown_to_chunks
+    md = ("Invoice No: SWP/2025/0312\n\n"
+          "| Description | Days | Rate (Rs) | Amount (Rs) |\n| --- | --- | --- | --- |\n"
+          "| Sound system | 2 | 55,000 | 1,10,000 |\n| | | Total | 1,29,800 |")
+    chunks = markdown_to_chunks(md, "UPLOAD-1", "Uploaded: invoice.jpg")
+    tables = [c.text for c in chunks if c.text.startswith("|")]
+    assert len(tables) == 1 and "55,000" in tables[0] and "1,29,800" in tables[0]   # small table kept whole
+    assert chunks[0].doc_id == "UPLOAD-1" and "SWP/2025/0312" in chunks[0].text
+    big = "| Vendor | Rate |\n| --- | --- |\n" + "\n".join(f"| Vendor {i} with a long descriptive name | {i},000 |" for i in range(40))
+    rows = [c.text for c in markdown_to_chunks(big, "UPLOAD-2", "Uploaded: rates.pdf")]
+    assert len(rows) == 40 and all(r.startswith("| Vendor | Rate |") for r in rows)   # big table: one row each
+
+
+def test_questions_are_answered_from_an_uploaded_document():
+    from kb.reader import markdown_to_chunks
+    up = markdown_to_chunks("| Item | Total |\n| --- | --- |\n| Invoice total | 1,29,800 |", "UPLOAD-1", "Uploaded: inv.jpg")
+    model = FakeModel(reply("answered", "The invoice total is ₹1,29,800.",
+                            [{"chunk_id": "UPLOAD-1#1", "quote": "Invoice total | 1,29,800"}]))
+    ans = Assistant(model, chunks=build_chunks() + up).ask("What is the invoice total?")
+    assert ans.status == "answered" and ans.sources == [("UPLOAD-1", "Uploaded: inv.jpg")]

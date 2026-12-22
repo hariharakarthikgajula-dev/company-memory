@@ -56,3 +56,9 @@ question → search the 5 documents (BM25) → top 5 passages → Gemini (must q
 ## Also in this repo
 
 `experiments/ocr/` is the small OCR test from Part C (reading a bad invoice scan); its README has the two commands to re-run it.
+
+## Mobile version (branch `mobile`)
+
+`mobile_app.py` is a phone-friendly version with a passcode and an **Add a document** tab: upload a PDF or a photo, and ask questions about it with the same sources and checks. Text PDFs are read directly; scans and photos are transcribed by Gemini.
+
+Run it: `streamlit run mobile_app.py` with `GEMINI_API_KEY` and `APP_PASSCODE` set (in `.env`, or in Streamlit Cloud's Secrets).
